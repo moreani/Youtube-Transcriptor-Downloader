@@ -1,0 +1,183 @@
+========================================
+YOUTUBE PLAYLIST TRANSCRIPT DOWNLOADER
+========================================
+
+IMPORTANT COMMANDS - Copy and paste these into Terminal/Command Prompt
+
+========================================
+1. NAVIGATE TO TOOL FOLDER
+========================================
+
+cd "/Users/aniket/Desktop/Automation/Youtube Transcriptor"
+
+(Replace with your actual folder path)
+
+========================================
+2. ACTIVATE VIRTUAL ENVIRONMENT
+========================================
+
+source .venv/bin/activate
+
+========================================
+3. INSTALL PACKAGES (ONE-TIME SETUP)
+========================================
+
+pip install yt-dlp youtube-transcript-api
+
+========================================
+4. BASIC USAGE
+========================================
+
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL_HERE"
+
+Example:
+python playlist_video_transcripts.py "https://www.youtube.com/playlist?list=PLPNW_gerXa4OwtESKVrZF3PSnrNit4ngb"
+
+========================================
+5. COMPLETE WORKFLOW (COPY ALL LINES)
+========================================
+
+cd "/Users/aniket/Desktop/Automation/Youtube Transcriptor"
+source .venv/bin/activate
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL_HERE"
+
+========================================
+6. ADVANCED OPTIONS
+========================================
+
+# Custom output folder
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --out my_transcripts
+
+# Different languages (Spanish, English, French)
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --langs es en fr
+
+# Slower processing with adaptive delays
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --delay 2.0 --adaptive-delay
+
+# Process in batches with progress tracking
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --batch-size 25 --max-videos 100
+
+# Multiple options combined
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --out my_folder --langs es en --delay 2.0 --adaptive-delay
+
+========================================
+7. CHECK PYTHON VERSION
+========================================
+
+python --version
+
+========================================
+7. RATE LIMIT SOLUTIONS
+========================================
+
+# METHOD 1: Original API-based (fastest but rate limited)
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --delay 2.0 --adaptive-delay
+
+# METHOD 2: yt-dlp based (bypasses API but still rate limited)
+python yt_dlp_transcripts.py "YOUR_PLAYLIST_URL" --delay 5.0
+
+# METHOD 3: Ultra-conservative (slowest but most reliable)
+python conservative_transcripts.py "YOUR_PLAYLIST_URL" --base-delay 15 --batch-size 5
+
+========================================
+8. LARGE PLAYLISTS (200+ VIDEOS)
+========================================
+
+# For very large playlists, use conservative approach:
+python conservative_transcripts.py "YOUR_PLAYLIST_URL" --base-delay 20 --batch-size 10 --batch-delay 600
+
+# Process in chunks to avoid IP bans:
+python conservative_transcripts.py "YOUR_PLAYLIST_URL" --start-from 0 --max-videos 50 --base-delay 30
+python conservative_transcripts.py "YOUR_PLAYLIST_URL" --start-from 50 --max-videos 50 --base-delay 30
+
+# Resume large processing:
+python large_playlist_processor.py "YOUR_PLAYLIST_URL" --resume
+
+========================================
+9. FIX DUPLICATE LINES
+========================================
+
+# Fix existing transcript files with duplicate lines:
+python fix_duplicates.py
+
+========================================
+10. UNIVERSAL EXTRACTOR (CHANNELS + PLAYLISTS)
+========================================
+
+# NEW! Extract transcripts from entire YouTube channels
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos"
+
+# Channel with limits
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --max-videos 50
+
+# Channel with date filters
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --date-after 20240101 --date-before 20241231
+
+# Conservative mode for large channels (recommended)
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --conservative
+
+# Ultra-safe mode for very large channels (slowest but safest)
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --safe-mode
+
+# Manual delay control
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --delay 5.0 --batch-delay 300
+
+# Resume interrupted channel processing
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --resume
+
+# Custom output folder for channels
+python universal_transcript_extractor.py "https://www.youtube.com/@ChannelName/videos" --out my_channel_transcripts
+
+# Process playlists with universal extractor (works too!)
+python universal_transcript_extractor.py "https://www.youtube.com/playlist?list=PLAYLIST_ID"
+
+# Example with Sakatas Homma channel (recommended settings)
+python universal_transcript_extractor.py "https://www.youtube.com/@SakatasHomma/videos" --conservative
+
+# Sakatas Homma with limits (for testing)
+python universal_transcript_extractor.py "https://www.youtube.com/@SakatasHomma/videos" --max-videos 10 --conservative
+
+# Sakatas Homma ultra-safe (for very large runs)
+python universal_transcript_extractor.py "https://www.youtube.com/@SakatasHomma/videos" --safe-mode
+
+========================================
+11. TROUBLESHOOTING
+
+# If getting "command not found" errors, try:
+python3 playlist_video_transcripts.py "YOUR_PLAYLIST_URL"
+
+# If getting rate limited frequently:
+python playlist_video_transcripts.py "YOUR_PLAYLIST_URL" --delay 3.0 --adaptive-delay
+
+# If virtual environment fails:
+python -m venv .venv
+source .venv/bin/activate
+pip install yt-dlp youtube-transcript-api
+
+========================================
+QUICK REFERENCE
+========================================
+
+1. cd to folder
+2. source .venv/bin/activate  
+3. python playlist_video_transcripts.py "PLAYLIST_URL"
+4. Find files in: playlist_transcripts/
+
+========================================
+EXAMPLE PLAYLIST URLS
+========================================
+
+Full playlist:
+https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxx
+
+Video with playlist:
+https://www.youtube.com/watch?v=xxxxxxx&list=PLxxxxxxxxxxxxx
+
+========================================
+
+NOTES:
+- Always put playlist URL in quotes
+- Replace YOUR_PLAYLIST_URL_HERE with actual URL
+- Files will be saved with video titles as filenames
+- One text file per video in the playlist
+- Check "playlist_transcripts" folder for output
